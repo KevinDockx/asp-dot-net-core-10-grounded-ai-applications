@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Morrowfield.Ingestion</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
+    <!-- Microsoft.Extensions.DataIngestion is prerelease. The exact preview version is pinned on purpose. -->
+    <PackageReference Include="Microsoft.Extensions.DataIngestion" Version="10.10.0-preview.1.26459.2" />
+    <PackageReference Include="Microsoft.Extensions.DataIngestion.Abstractions" Version="10.10.0-preview.1.26459.2" />
+    <PackageReference Include="Microsoft.Extensions.DataIngestion.Markdig" Version="10.10.0-preview.1.26459.2" />
+    <!-- The tiktoken vocabulary is embedded, so measuring chunk size needs no network access. -->
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="1.0.1" />
+    <PackageReference Include="Microsoft.ML.Tokenizers.Data.Cl100kBase" Version="1.0.1" />
+    <!-- Embeddings: the Microsoft abstraction, the official OpenAI SDK, and passwordless sign-in. -->
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.10.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.10.1" />
+    <PackageReference Include="OpenAI" Version="2.14.0" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <!-- Indexing: the abstractions are Microsoft's, the Azure AI Search provider is a .NET Foundation
+         AI Community Toolkit package, and the Azure SDK is needed for the semantic configuration. -->
+    <PackageReference Include="CommunityToolkit.VectorData.AzureAISearch" Version="1.0.0" />
+    <PackageReference Include="Azure.Search.Documents" Version="11.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Morrowfield.Knowledge\Morrowfield.Knowledge.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The prepared split-sections chunking profile, layered over appsettings.json by the profile option. -->
+    <Content Include="appsettings.split-sections.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

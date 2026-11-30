@@ -1,0 +1,135 @@
+@page
+@using System.Globalization
+@model IndexModel
+@{
+    ViewData["Title"] = "Knowledge assistant";
+}
+
+<h1 class="h3">Morrowfield knowledge assistant</h1>
+<p class="text-muted">Ask a question about MX-400 maintenance and quality procedures.</p>
+
+@if (Model.Caller is not null)
+{
+    @* The signed-in user's own trusted context. It's shown to them, and never written to a log. *@
+    <p class="small mb-3">
+        Signed in as <strong>@Model.Caller.DisplayName</strong> · Plant @Model.Caller.PlantId · Groups @string.Join(", ", Model.Caller.GroupIds)
+        · <a asp-page="/SignIn">Switch user</a>
+    </p>
+}
+
+<form method="post" asp-page="/Index" class="mb-4">
+    <div class="mb-2">
+        <label class="form-label" for="Question">Question</label>
+        <textarea class="form-control" id="Question" name="Question" rows="3">@Model.Question</textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Ask</button>
+    <button class="btn btn-outline-secondary" type="submit" asp-page-handler="Evidence">Show evidence</button>
+</form>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-warning">@Model.Message</div>
+}
+
+@if (Model.Result is { } result)
+{
+    if (result.Outcome == AnswerOutcome.InsufficientEvidence)
+    {
+        <div class="alert alert-secondary">
+            The available procedures don't contain enough evidence to answer this question, so no answer was generated and no source is cited.
+            <div class="small text-muted mt-1">Reason: @result.Evidence.ReasonCode</div>
+        </div>
+    }
+
+    if (result.Outcome == AnswerOutcome.Answered)
+    {
+        <div class="card mb-3">
+            <div class="card-header">Answer</div>
+            <div class="card-body">
+                @* Plain, encoded text. A link the model writes is never rendered as a link. *@
+                <p class="card-text" style="white-space: pre-wrap">@result.Text</p>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">Citations</div>
+            <div class="card-body">
+                @if (result.Citations.Count == 0)
+                {
+                    <p class="card-text mb-0">Sources: none</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var citation in result.Citations)
+                        {
+                            <li>
+                                [@citation.Marker] @citation.Title · @citation.Section · Revision @citation.Revision
+                                @if (Uri.TryCreate(citation.SourceUri, UriKind.Absolute, out var sourceUri) && sourceUri.Scheme == Uri.UriSchemeHttps)
+                                {
+                                    <br /><a href="@sourceUri">@sourceUri</a>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (result.RejectedMarkerCount > 0)
+                {
+                    <p class="card-text small text-muted mt-2 mb-0">@result.RejectedMarkerCount marker(s) in the answer did not match a supplied source and were not cited.</p>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="card mb-3">
+        <div class="card-header">Evidence</div>
+        <div class="card-body small">
+            <p class="mb-1">Request @result.RequestId · Hybrid + semantic · Minimum reranker score @Model.MinimumRerankerScore.ToString("0.0", CultureInfo.InvariantCulture)</p>
+            <p class="mb-2"><span class="text-muted">Filter:</span> <code>@result.Retrieval.FilterExpression</code></p>
+            <table class="table table-sm mb-2">
+                <thead>
+                    <tr><th>Rank</th><th>Record</th><th>Reranker score</th><th>Evidence</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var decision in result.Evidence.Decisions)
+                    {
+                        <tr>
+                            <td>@decision.Record.Rank</td>
+                            <td>@decision.Record.DocumentId · @decision.Record.Section</td>
+                            <td>@(decision.Record.RerankerScore?.ToString("F4", CultureInfo.InvariantCulture) ?? "none")</td>
+                            <td>
+                                @(decision.Status switch
+                                {
+                                    EvidenceStatus.Used => $"Used as [{decision.Marker}]",
+                                    EvidenceStatus.BelowThreshold => "Below threshold",
+                                    EvidenceStatus.OverBudget => "Over context budget",
+                                    _ => "No reranker score"
+                                })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p class="mb-1">Context: @result.Evidence.Sources.Count sources, @result.Evidence.ContentCharacters characters</p>
+            <p class="mb-0">
+                Embedding @(result.Retrieval.EmbeddingLatency?.TotalMilliseconds.ToString("F0") ?? "n/a") ms
+                · Search @result.Retrieval.SearchLatency.TotalMilliseconds.ToString("F0") ms
+                · Model @(result.ModelLatency is { } modelLatency ? $"{modelLatency.TotalMilliseconds:F0} ms" : "skipped")
+                @if (result.InputTokenCount is not null)
+                {
+                    <text>· Tokens @result.InputTokenCount in, @result.OutputTokenCount out</text>
+                }
+            </p>
+        </div>
+    </div>
+
+    if (result.ContextPreview is not null)
+    {
+        <div class="card mb-3">
+            <div class="card-header">Grounding context</div>
+            <div class="card-body">
+                <pre class="small mb-0" style="white-space: pre-wrap">@result.ContextPreview</pre>
+            </div>
+        </div>
+    }
+}

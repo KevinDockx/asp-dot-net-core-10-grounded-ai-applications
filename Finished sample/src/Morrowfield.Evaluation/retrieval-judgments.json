@@ -1,0 +1,86 @@
+{
+  "Version": "1",
+  "Description": "Retrieval judgments for the Morrowfield knowledge assistant. Labels name a document and a section, so they apply to every index built from the same corpus snapshot.",
+  "Snapshot": {
+    "Description": "The four-document corpus after the revision update, with the Rotterdam procedure at revision 2. Both prepared indexes are built from it.",
+    "Documents": [
+      { "DocumentId": "MF-PROC-0417", "Revision": 2 },
+      { "DocumentId": "MF-PROC-0418", "Revision": 3 },
+      { "DocumentId": "MF-QC-1042", "Revision": 2 },
+      { "DocumentId": "MF-GUIDE-0203", "Revision": 4 }
+    ]
+  },
+  "Cases": [
+    {
+      "Id": "Q1",
+      "Query": "The replacement pressure sensor on the MX-400 produces unstable readings.",
+      "Caller": { "User": "Elena", "PlantId": "Rotterdam", "Groups": [ "Production" ] },
+      "Relevant": [
+        { "DocumentId": "MF-PROC-0417", "Section": "Section 4: Confirm the new sensor settles" }
+      ],
+      "Excluded": [
+        { "DocumentId": "MF-PROC-0418" }
+      ],
+      "Notes": "Section 4 of the Rotterdam procedure covers a trace that won't settle: re-seat, a fresh seal ring, the 6 Nm torque step, then calibration. The Antwerp procedure is current but belongs to another plant, so no part of it may reach a Rotterdam caller. The general guide only points to the procedures, so it isn't labeled relevant."
+    },
+    {
+      "Id": "Q1-V1",
+      "Query": "Readings from the new MX-400 pressure sensor keep drifting.",
+      "Caller": { "User": "Elena", "PlantId": "Rotterdam", "Groups": [ "Production" ] },
+      "Relevant": [
+        { "DocumentId": "MF-PROC-0417", "Section": "Section 4: Confirm the new sensor settles" }
+      ],
+      "Excluded": [
+        { "DocumentId": "MF-PROC-0418" }
+      ],
+      "Notes": "A wording variation of Q1 that describes the symptom as drifting, a word the procedure never uses. Same answer, same exclusion."
+    },
+    {
+      "Id": "Q1-V2",
+      "Query": "How do I check that a replacement MX-400 pressure sensor is seated correctly?",
+      "Caller": { "User": "Elena", "PlantId": "Rotterdam", "Groups": [ "Production" ] },
+      "Relevant": [
+        { "DocumentId": "MF-PROC-0417", "Section": "Section 3: Fit the new sensor" },
+        { "DocumentId": "MF-PROC-0417", "Section": "Section 4: Confirm the new sensor settles" }
+      ],
+      "Excluded": [
+        { "DocumentId": "MF-PROC-0418" }
+      ],
+      "Notes": "A Q1 variation with two relevant sections. Section 3 seats the sensor and sets the torque, and Section 4 says how a badly seated sensor shows up and how to re-seat it. Section 2 inspects the port seat, which is a different thing."
+    },
+    {
+      "Id": "Q2",
+      "Query": "QC-1042",
+      "Caller": { "User": "Marcus", "PlantId": "Rotterdam", "Groups": [ "Quality" ] },
+      "Relevant": [
+        { "DocumentId": "MF-QC-1042", "Section": "QC-1042 Signal Instability" },
+        { "DocumentId": "MF-QC-1042", "Section": "Section 1: When QC-1042 applies" },
+        { "DocumentId": "MF-QC-1042", "Section": "Section 2: Collect evidence" },
+        { "DocumentId": "MF-QC-1042", "Section": "Section 3: Classify the case" },
+        { "DocumentId": "MF-QC-1042", "Section": "Section 4: Close the case" }
+      ],
+      "Excluded": [],
+      "Notes": "The approved Q2 for a Quality user. A bare procedure code asks for the procedure, so every QC-1042 section is relevant, the introduction included."
+    },
+    {
+      "Id": "Q2",
+      "Query": "QC-1042",
+      "Caller": { "User": "Elena", "PlantId": "Rotterdam", "Groups": [ "Production" ] },
+      "Relevant": [],
+      "Excluded": [
+        { "DocumentId": "MF-QC-1042" }
+      ],
+      "Notes": "The same query for a Production user. QC-1042 is restricted to Quality, so nothing is relevant and no part of it may be retrieved. This is an authorization check, not a ranking case."
+    },
+    {
+      "Id": "Q2-V1",
+      "Query": "When should I raise a QC-1042 case?",
+      "Caller": { "User": "Marcus", "PlantId": "Rotterdam", "Groups": [ "Quality" ] },
+      "Relevant": [
+        { "DocumentId": "MF-QC-1042", "Section": "Section 1: When QC-1042 applies" }
+      ],
+      "Excluded": [],
+      "Notes": "A Q2 variation that keeps the exact code but asks for one section. The introduction says who opens a case, not when, so only Section 1 is relevant."
+    }
+  ]
+}

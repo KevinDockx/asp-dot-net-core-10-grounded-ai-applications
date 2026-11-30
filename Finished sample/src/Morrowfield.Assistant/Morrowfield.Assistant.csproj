@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Morrowfield.Assistant</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.10.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.10.1" />
+    <PackageReference Include="OpenAI" Version="2.14.0" />
+    <!-- The abstractions are Microsoft's, the Azure AI Search provider is a .NET Foundation
+         AI Community Toolkit package. -->
+    <PackageReference Include="CommunityToolkit.VectorData.AzureAISearch" Version="1.0.0" />
+    <PackageReference Include="Azure.Search.Documents" Version="11.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Morrowfield.Knowledge\Morrowfield.Knowledge.csproj" />
+    <ProjectReference Include="..\Morrowfield.Retrieval\Morrowfield.Retrieval.csproj" />
+  </ItemGroup>
+
+</Project>

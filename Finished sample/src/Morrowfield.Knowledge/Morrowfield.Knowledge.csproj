@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Only the contract. The Azure AI Search provider lives in the projects that connect to it. -->
+    <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" Version="10.7.0" />
+  </ItemGroup>
+
+</Project>

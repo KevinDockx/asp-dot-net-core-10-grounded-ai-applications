@@ -1,0 +1,37 @@
+@page
+@model SignInModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<h1 class="h3">Sign in</h1>
+<p class="text-muted">Development sign-in. The claims come from the server, not from this page.</p>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-danger">@Model.Message</div>
+}
+
+@if (Model.Users.Count == 0)
+{
+    <p>No development users are defined yet.</p>
+}
+else
+{
+    <form method="post" class="mb-4">
+        @foreach (var user in Model.Users)
+        {
+            <button class="btn btn-outline-primary me-2 mb-2" type="submit" name="userId" value="@user.Id">
+                @user.DisplayName
+                <small class="d-block text-muted">Plant @user.PlantId · Groups @string.Join(", ", user.Groups)</small>
+            </button>
+        }
+    </form>
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form method="post" asp-page-handler="SignOut">
+        <button class="btn btn-link px-0" type="submit">Sign out</button>
+    </form>
+}

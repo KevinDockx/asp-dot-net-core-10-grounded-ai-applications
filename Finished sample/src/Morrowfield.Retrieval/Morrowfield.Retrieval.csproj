@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Morrowfield.Retrieval</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Query embeddings go through the Microsoft.Extensions.AI abstraction, so this library never sees the OpenAI SDK. -->
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.10.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+    <!-- Keyword-only search and semantic ranking are not part of the vector-store abstractions,
+         so those two paths use the Azure AI Search SDK client the collection already holds. -->
+    <PackageReference Include="Azure.Search.Documents" Version="11.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Morrowfield.Knowledge\Morrowfield.Knowledge.csproj" />
+  </ItemGroup>
+
+</Project>
