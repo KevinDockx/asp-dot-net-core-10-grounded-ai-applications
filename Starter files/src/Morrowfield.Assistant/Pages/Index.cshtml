@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Knowledge assistant";
+}
+
+<h1 class="h3">Morrowfield knowledge assistant</h1>
+<p class="text-muted">Ask a question about MX-400 maintenance and quality procedures.</p>
+
+<form method="post" class="mb-4">
+    <div class="mb-2">
+        <label class="form-label" for="Question">Question</label>
+        <textarea class="form-control" id="Question" name="Question" rows="3">@Model.Question</textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Ask</button>
+</form>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-warning">@Model.Message</div>
+}
+
+@if (Model.Answer is not null)
+{
+    <div class="card mb-3">
+        <div class="card-header">Answer</div>
+        <div class="card-body">
+            <p class="card-text" style="white-space: pre-wrap">@Model.Answer</p>
+        </div>
+    </div>
+
+    @* Nothing was retrieved, so there is nothing to cite. The empty area keeps that visible. *@
+    <div class="card border-danger">
+        <div class="card-header border-danger">Citations</div>
+        <div class="card-body">
+            <p class="card-text mb-0">Sources: none</p>
+        </div>
+    </div>
+}

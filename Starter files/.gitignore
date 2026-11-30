@@ -1,0 +1,6 @@
+# Build output
+bin/
+obj/
+
+# Ingestion inspection sink. It is a diagnostic boundary, not a store, and it is rewritten on every run.
+out/
